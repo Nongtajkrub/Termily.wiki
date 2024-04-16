@@ -86,7 +86,7 @@ void
 drawActor(actor_t *actor);
 ```
 
-This function is use to present the actor to the graphic structure, not draw it. To draw it, you will need to use the drawGraphic function. The drawActor function takes in 1 argument.
+This function is use to present the actor to the graphic structure, not draw it. To draw it, you will need to use the drawGraphic function. The drawActor function takes in 1 argument
 
 * A pointer to an actor_t struct (actor_t*)
 
@@ -97,7 +97,31 @@ bool
 checkCollide(actor_t *actor1, actor_t *actor2);
 ```
 
-This function is use to check whether an actor has collided with any other actor. It takes 2 arguments.
+This function is use to check whether an actor has collided with any other actor. It takes 2 arguments
 
 * The first actor that you want to check collision
 * The second actor that you want to check collision
+
+## Key
+
+### checkKeyDown
+
+```c
+bool 
+checkKeyDown(key_t *key);
+```
+
+This function use to checks when a keydown event occurs on a certain key. It takes 1 argument
+
+* A pointer to the key_t structure of the key you want to check (key_t*)
+
+### checkKeyPress
+
+```c
+bool
+checkKeyPress(key_t *key);
+```
+
+This function use to checks when a keypress event occurs on a certain key. It takes 1 argument
+
+* A pointer to the key_t structure of the key you want to check (key_t*)
