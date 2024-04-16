@@ -1,3 +1,5 @@
+**This page contains information about all the structures that the user can use in Termily.**
+
 ### graph_t
 
 ```c
