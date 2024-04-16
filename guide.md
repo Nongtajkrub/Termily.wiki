@@ -306,3 +306,7 @@ int main(int argc, char* argv[]) {
 ```
 
 To draw the player score to the screen, we will first format the text so it will be "score - {player score}" instead of just "{player score}". Then we are going to use the drawText function to present the text to the screen. Then we are going to use the drawActor function to present both actors to the screen, and then the drawGraphic function to finally draw everything that we presented on the screen. After all that, we are going to clear the screen, wait five milliseconds, and then go through the main loop again.
+
+## End
+
+You finish all the guides. Good luck with your terminal game-making journey. Goodbye.
