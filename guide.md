@@ -1,4 +1,4 @@
-**This page will guide you through how to use Termily to make your first terminal game. Please visit the structures and functions page first before reading this page. This guide requires you to know C.**
+**This page will guide you through how to use Termily to make your first terminal game. Please visit the [structures](https://github.com/Nongtajkrub/Termily/wiki/structures) and [functions](https://github.com/Nongtajkrub/Termily/wiki/functions) page first before reading this page. This guide requires you to know C.**
 
 ## Coin Collecting Game
 
