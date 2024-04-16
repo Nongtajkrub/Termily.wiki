@@ -44,9 +44,60 @@ void
 drawText(graph_t *graph, const char* TEXT, u32 x, u32 y);
 ```
 
-This function is used to draw text to the screen. It takes 4 arguments
+This function is use to draw text to the screen. It takes 4 arguments
 
 * A pointer to a graph_t struct (graph_t*)
-* The text that you want to display on the screen
-* The X position of the text
-* The Y position of the text
+* The text that you want to display on the screen (char*)
+* The X position of the text (uint32_t)
+* The Y position of the text (uint32_t)
+
+## Actor
+
+### makeActor
+
+```c
+void
+makeActor(actor_t *actor, graph_t *graph, char charac);
+```
+
+This function is use to populate the actor_t structure with data and to create a window. It takes 3 arguments.
+
+* A pointer to an actor_t struct (actor_t*)
+* A pointer to a graph_t struct (graph_t*)
+* What do you want your actor to look like (char)
+
+### setPos
+
+```c
+void
+setPos(actor_t *actor, i32 x, i32 y);
+```
+
+This function is used to set the position of an actor. It takes in 3 arguments
+
+* A pointer to an actor_t struct (actor_t*)
+* The X position is where you want the actor to be. (int32_t)
+* The Y position is where you want the actor to be. (int32_t)
+
+### drawActor
+
+```c
+void
+drawActor(actor_t *actor);
+```
+
+This function is use to present the actor to the graphic structure, not draw it. To draw it, you will need to use the drawGraphic function. The drawActor function takes in 1 argument.
+
+* A pointer to an actor_t struct (actor_t*)
+
+### checkCollide
+
+```c
+bool
+checkCollide(actor_t *actor1, actor_t *actor2);
+```
+
+This function is use to check whether an actor has collided with any other actor. It takes 2 arguments.
+
+* The first actor that you want to check collision
+* The second actor that you want to check collision
