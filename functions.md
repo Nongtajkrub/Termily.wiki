@@ -11,7 +11,7 @@ makeGraph(graph_t *graph, u32 w, u32 h);
 
 This function is use to populate the graph_t structure with data and to create a window. It takes 3 arguments
 
-* A pointer to a graph_t struct (graph_t*)
+* A pointer to a graph_t struct you want to populate (graph_t*)
 * The width of your window (uint32_t)
 * The height of your window (uint32_t)
 
@@ -62,7 +62,7 @@ makeActor(actor_t *actor, graph_t *graph, char charac);
 
 This function is use to populate the actor_t structure with data and to create a window. It takes 3 arguments.
 
-* A pointer to an actor_t struct (actor_t*)
+* A pointer to an actor_t struct you want to populate (actor_t*)
 * A pointer to a graph_t struct (graph_t*)
 * What do you want your actor to look like (char)
 
@@ -167,3 +167,28 @@ checkMousePress(mouse_t *mouse);
 This function use to checks when a mousepress event occurs on the left or the right key. It takes 1 argument
 
 * A pointer to the mouse_t structure of the key you want to check (mouse_t*)
+
+### Sound
+
+## makeSound
+
+```c
+void
+makeSound(sound_t *sound, LPCSTR path);
+```
+
+This function is use to populate the mouse_t structure with data. It takes 2 arguments.
+
+* A pointer to the sound_t structure you want to populate (sound_t*)
+* The path to your sound file (LPCSTR)
+
+## playSound
+
+```c
+void
+playSound(sound_t *sound); 
+```
+
+This function is use to play a sound. It takes in 1 argument
+
+* A pointer to the sound_t structure you want to play (sound_t*)
