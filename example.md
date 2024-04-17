@@ -309,4 +309,4 @@ To draw the player score to the screen, we will first format the text so it will
 
 ## End
 
-You finish all the guides. Good luck with your terminal game-making journey. Goodbye.
+You finish all the examples. Good luck with your terminal game-making journey. Goodbye.
