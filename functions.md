@@ -125,3 +125,45 @@ checkKeyPress(key_t *key);
 This function use to checks when a keypress event occurs on a certain key. It takes 1 argument
 
 * A pointer to the key_t structure of the key you want to check (key_t*)
+
+## Mouse
+
+### getMouseX
+
+```c
+u32
+getMouseX();
+```
+
+This function use to get the position of the X mouse. It return the X mouse position.
+
+### getMouseY
+
+```c
+u32
+getMouseY();
+```
+
+This function use to get the position of the Y mouse. It return the Y mouse position.
+
+### checkMouseDown
+
+```c
+bool
+checkMouseDown(mouse_t *mouse);
+```
+
+This function use to checks when a mousedown event occurs on the left or the right key. It takes 1 argument
+
+* A pointer to the mouse_t structure of the key you want to check (mouse_t*)
+
+### checkMousePress
+
+```c
+bool
+checkMousePress(mouse_t *mouse);
+```
+
+This function use to checks when a mousepress event occurs on the left or the right key. It takes 1 argument
+
+* A pointer to the mouse_t structure of the key you want to check (mouse_t*)
