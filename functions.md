@@ -168,9 +168,9 @@ This function use to checks when a mousepress event occurs on the left or the ri
 
 * A pointer to the mouse_t structure of the key you want to check (mouse_t*)
 
-### Sound
+## Sound
 
-## makeSound
+### makeSound
 
 ```c
 void
@@ -182,7 +182,7 @@ This function is use to populate the mouse_t structure with data. It takes 2 arg
 * A pointer to the sound_t structure you want to populate (sound_t*)
 * The path to your sound file (LPCSTR)
 
-## playSound
+### playSound
 
 ```c
 void
