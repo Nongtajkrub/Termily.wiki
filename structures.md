@@ -1,6 +1,6 @@
-**This page contains information about all the structures that the user can use in Termily.**
+**This page contains information about all the structures that the user can use in Termily. On every struct name, there will be a USE or NOT USE keyword behind it. If the keyword is USE, it means that the user will often create an instance of this structure to be used in the game-making process. If the keyword is not used, it means that the user will often use the premade instances of the struct in the game-making process. For example, the key_t struct will have premade instances. One of them is named "key_right." The user can just use this premade instance for detecting key presses on the right key on the keyboard.**
 
-### graph_t
+## graph_t (USE)
 
 ```c
 typedef struct Graphic {
@@ -16,7 +16,7 @@ This struct is a struct that will be used mainly for rendering things on the scr
 * The buffer that store data that will later be render to the window (char**)
 * The confirmation that the graph_t struct has already been made is used mainly for error checking (bool)
 
-### actor_t
+## actor_t (USE)
 
 ```c
 typedef struct Actor {
@@ -34,18 +34,46 @@ This struct is a struct that will be used mainly for entity handling. The struct
 * The graph_t structure that the actor will use to draw itself to the screen (graph_t*)
 * The confirmation that the actor_t struct has already been made is used mainly for error checking (bool)
 
-### key_t
+## key_t (NOT USE)
 
 ```c
 typedef struct Key {
 	u32 key;
-	bool press;
+	bool press, made;
 } key_t;
 ```
 
-This struct is a struct that will be used mainly for user input handling. The struct contains
+This struct is a struct that will be use mainly for user input handling. The struct contains
 
 * The key that the user needs to check (uint32_t)
 * Whether the key has been pressed (bool)
+* The confirmation that the key_t struct has already been made is used mainly for error checking (bool)
 
-_Some key_t have already been premade for the user; for example, the key_t for up, down, right, and left keys have already been premade._
+## mouse_t (NOT USE)
+
+```c
+typedef struct Mouse {
+	u32 key, x, y;
+	bool press, made;
+} mouse_t;
+```
+
+This struct will mainly be use for user mouse input handling. The struct contains
+
+* The mouse key that the user needs to check (uint32_t)
+* Whether the key has been pressed (bool)
+* The confirmation that the mouse_t struct has already been made is used mainly for error checking (bool)
+
+## sound_t (USE)
+
+```c
+typedef struct Sound {
+	LPCSTR path;
+	bool made;
+} sound_t;
+```
+
+This struct will mainly be use for playing sounds.
+
+* The path to the sound file (LPCSTR)
+* The confirmation that the sound_t struct has already been made is used mainly for error checking (bool)
