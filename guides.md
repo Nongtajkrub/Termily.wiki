@@ -6,7 +6,7 @@
 
 <u>Note: The window width cannot be more than 480 and the height cannot be more than 270.</u>
 
-To make a window, you will need to use the [graph_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#graph_t-use). To populate the graph_t struct, you will need to use the [makeGraph function](https://github.com/Nongtajkrub/Termily/wiki/functions#makegraph). While this makeGraph function will populate the graph_t struct in the process of doing so, it will also make a window for you.
+To make a window, you will need to use the [graph_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#graph_t-use). To populate the [graph_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#graph_t-use), you will need to use the [makeGraph function](https://github.com/Nongtajkrub/Termily/wiki/functions#makegraph). While this [makeGraph function](https://github.com/Nongtajkrub/Termily/wiki/functions#makegraph) will populate the [graph_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#graph_t-use) in the process of doing so, it will also make a window for you.
 
 ```c
 graph_t graphic;
@@ -23,7 +23,7 @@ After making a window, we also need to draw the window itself. To draw the windo
 drawGraphic(&graphic)
 ```
 
-Here we are using the graph_t struct we created earlier to draw everything to the screen.
+Here we are using the [graph_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#graph_t-use) we created earlier to draw everything to the screen.
 
 ## Actor
 
@@ -36,7 +36,7 @@ actor_t actor;
 makeActor(&actor, &graphic, '*');
 ```
 
-Here we make an actor that looks like this '*'. We bound it to a graphic structure.
+Here we make an actor that looks like this '*' and bound it to the graphic struct we created eariler.
 
 ### drawing actor
 
@@ -79,32 +79,64 @@ Here, we are checking if the actor we created earlier is colliding with any othe
 To check the key-down event, you will need to use the [checkKeyDown function](https://github.com/Nongtajkrub/Termily/wiki/functions#checkkeydown) with a [key_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#key_t-not-use).
 
 ```c
-if (checkKeyDown(&key_right);)) {
+if (checkKeyDown(&key_right))) {
 	printf("Go right\n");
 }
 ```
 
-Here, we are checking if the user hit the right key on the keyboard by using the instance of key_t struct name "key_right." If the user does, we will print "Go right".
+Here, we are checking if the user hit the right key on the keyboard by using the instance of [key_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#key_t-not-use) name "key_right." If the user does, we will print "Go right".
 
 ### key press
 
-To check for key press events, you will need to use the [checkKeyPress function](https://github.com/Nongtajkrub/Termily/wiki/functions#checkkeypress) with a key_t struct.
+To check for key press events, you will need to use the [checkKeyPress function](https://github.com/Nongtajkrub/Termily/wiki/functions#checkkeypress) with a [key_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#key_t-not-use).
 
 ```c
-if (checkKeyPress(&key_up);)) {
+if (checkKeyPress(&key_up))) {
 	printf("Go up\n");
 }
 ```
 
-Here, we are checking if the user press the up key on the keyboard by using the instance of key_t struct name "key_up." If the user does, we will print "Go up".
+Here, we are checking if the user presses the up key on the keyboard by using the instance of [key_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#key_t-not-use) name "key_up" If the user does, we will print "Go up".
 
 ## Mouse
+
+### mouse position
+
+To get the X mouse position, you will need to use the [getMouseX function](https://github.com/Nongtajkrub/Termily/wiki/functions#getmousex) and for the Y mouse position, you will need to use the [getMouseY function](https://github.com/Nongtajkrub/Termily/wiki/functions#getmousey)
+
+
+```c
+u32 x = getMouseX();
+u32 y = getMouseY();
+
+printf("%d %d\n", x, y);
+```
+
+Here we are getting the position of the mouse and printing it out.
 
 ### mouse down
 
 To check the mouse-down event, you will need to use the [checkMouseDown function](https://github.com/Nongtajkrub/Termily/wiki/functions#checkmousedown) with a [mouse_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#mouse_t-not-use).
 
+```c
+if (checkMouseDown(&mouse_right))) {
+	printf("Click right\n");
+}
+```
 
+Here, we are checking if the user hit the right mouse button by using the instance of [mouse_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#mouse_t-not-use) name "mouse_right". If the user does, we will print "Click right".
+
+### mouse press
+
+To check the mouse-press event, you will need to use the [checkMousePress function](https://github.com/Nongtajkrub/Termily/wiki/functions#checkmousepress) with a [mouse_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#mouse_t-not-use).
+
+```c
+if (checkMousePress(&mouse_left))) {
+	printf("Press left\n");
+}
+```
+
+Here, we are checking if the user press the left mouse button by using the instance of [mouse_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#mouse_t-not-use) name "mouse_left". If the user does, we will print "Press left".
 
 ## Sound
 
