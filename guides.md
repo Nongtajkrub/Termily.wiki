@@ -98,6 +98,14 @@ if (checkKeyPress(&key_up);)) {
 
 Here, we are checking if the user press the up key on the keyboard by using the instance of key_t struct name "key_up." If the user does, we will print "Go up".
 
+## Mouse
+
+### mouse down
+
+To check the mouse-down event, you will need to use the [checkMouseDown function](https://github.com/Nongtajkrub/Termily/wiki/functions#checkmousedown) with a [mouse_t struct](https://github.com/Nongtajkrub/Termily/wiki/structures#mouse_t-not-use).
+
+
+
 ## Sound
 
 ### making sound
