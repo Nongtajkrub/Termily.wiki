@@ -73,7 +73,29 @@ typedef struct Sound {
 } sound_t;
 ```
 
-This struct will mainly be use for playing sounds.
+This struct will mainly be use for playing sounds. The struct contains
 
 * The path to the sound file (LPCSTR)
 * The confirmation that the sound_t struct has already been made is used mainly for error checking (bool)
+
+## text_t (USE)
+
+```c
+typedef struct Text {
+	char text[TEXT_SIZE];
+	text_prob_t prob;
+	u16 space_x, space_y;
+	graph_t *graph;
+	bool wrap, made;
+} text_t;
+```
+
+This struct is mainly use for configuring and drawing text. The struct contains
+
+* The text to draw to the screen has a maximum length of 64 (const char[64])
+* The property of the text, for example, UNDER_LINE or NONE (text_prob_t)
+* The spacing of the text defaults to 0 (uint16_t)
+* The graph_t structure that the text will use to draw itself to the screen (graph_t*)
+* Whether the text will wrap (bool)
+* The confirmation that the text_t struct has already been made is used mainly for error checking (bool)
+
