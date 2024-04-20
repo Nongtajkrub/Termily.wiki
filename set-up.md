@@ -32,5 +32,7 @@ Then you can program your game in your source file.
 To compile your game, you will also need to compile other source files in the Termily library (_this will change the feature_). You will also need to link with winmm. Before compiling, make sure that you are in the main directory of your project. For this example, I will use the GCC compiler, but you can also use other compilers.
 
 ```
-gcc Termily/Graphic/graphic.c Termily/Actor/actor.c Termily/Key/key.c Termily/Mouse/mouse.c Termily/Sound/sound.c (your main c file) -o (your exe name) -lwinmm 
+gcc Termily/Graphic/graphic.c Termily/Actor/actor.c Termily/Key/key.c Termily/Mouse/mouse.c Termily/Sound/sound.c Termily/Text/text.c (your main c file) -o (your exe name) -lwinmm 
 ```
+
+But we also recommend using CMake to compile your project; this will make it easier. I will have a guide on how to do this in the feature.
