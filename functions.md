@@ -37,19 +37,6 @@ This function is use to clear the screen. It takes in 1 argument
  
 * A pointer to a graph_t struct (graph_t*)
 
-### drawText
-
-```c
-void
-drawText(graph_t *graph, const char* TEXT, u32 x, u32 y);
-```
-
-This function is use to draw text to the screen. It takes 4 arguments
-
-* A pointer to a graph_t struct (graph_t*)
-* The text that you want to display on the screen (char*)
-* The X position of the text (uint32_t)
-* The Y position of the text (uint32_t)
 
 ## Actor
 
@@ -192,3 +179,85 @@ playSound(sound_t *sound);
 This function is use to play a sound. It takes in 1 argument
 
 * A pointer to the sound_t structure you want to play (sound_t*)
+
+## Text
+
+### makeText
+
+```c
+void
+makeText(
+	text_t *text,
+	const char TEXT[TEXT_SIZE],
+	text_prob_t prob,
+	graph_t *graph
+	);
+```
+
+This function is use to populate the text structure with data. It takes 4 arguments.
+
+* A pointer to a text_t struct (text_t*)
+* The maximum length for text is 64 (const char[64]).
+* The text property currently has two properties: UNDER_LINE and NONE (text_prob_t).
+* A pointer to a graph_t struct (graph_t*)
+
+### changeText
+
+```c
+void
+changeText(text_t *text, const char* NEW_TEXT);
+```
+
+This function is use to change the text in a text_t struct. It takes in 2 arguments
+
+* A pointer to a text_t struct (text_t*)
+* The maximum length for text is 64 (const char*)
+
+### changeSpaceX
+
+```c
+void
+changeSpacingX(text_t *text, u8 new_space);
+```
+
+This function is use to change the spacing of text on the X axis. It takes in 2 arguments
+
+* A pointer to a text_t struct (text_t*)
+* The new spacing you want to change to (uint8_t)
+
+### changeSpaceY
+
+```c
+void
+changeSpacingY(text_t *text, u8 new_space);
+```
+
+This function is use to change the spacing of text on the Y axis. It takes in 2 arguments
+
+* A pointer to a text_t struct (text_t*)
+* The new spacing you want to change to (uint8_t)
+
+### setWrap
+
+```c
+void
+setWrap(text_t *text, bool value);
+```
+
+This function changes whether you want the text to wrap or not. It takes two arguments.
+
+* A pointer to a text_t struct (text_t*)
+* Whether you want the text to wrap (bool)
+
+### drawText
+
+```c
+void
+drawText(text_t *text, u32 x, u32 y);
+```
+
+This function is use to draw text to the screen. It takes 4 arguments
+
+* A pointer to a text_t struct (text_t*)
+* The X position of the text (uint32_t)
+* The Y position of the text (uint32_t)
