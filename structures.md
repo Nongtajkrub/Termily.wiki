@@ -1,5 +1,22 @@
 **This page contains information about all the structures that the user can use in Termily. On every struct name, there will be a USE or NOT USE keyword behind it. If the keyword is USE, it means that the user will often create an instance of this structure to be used in the game-making process. If the keyword is not used, it means that the user will often use the premade instances of the struct in the game-making process. For example, the key_t struct will have premade instances. One of them is named "key_right." The user can just use this premade instance for detecting key presses on the right key on the keyboard.**
 
+
+## termily_t (NOT USE)
+
+```c
+typedef struct Termily {
+	bool should_run;
+	u32 key_to_exit;
+	int version[3];
+} termily_t;
+```
+
+This struct will be used when initializing Termily with the initTermily function. This structure contains
+
+* A boolean that will be used in the game main loop. (bool)
+* A key that you want the user to press to exit your game (uint32_t)
+* The version of Termily which is an array containing 3 numbers currently it contain 0 0 4 which mean version 0.04 (int[3])
+
 ## graph_t (USE)
 
 ```c
@@ -98,4 +115,7 @@ This struct is mainly use for configuring and drawing text. The struct contains
 * The graph_t structure that the text will use to draw itself to the screen (graph_t*)
 * Whether the text will wrap (bool)
 * The confirmation that the text_t struct has already been made is used mainly for error checking (bool)
+
+
+
 
