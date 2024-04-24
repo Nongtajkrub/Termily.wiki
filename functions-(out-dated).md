@@ -2,11 +2,11 @@
 
 ## Graphic
 
-### makeGraph  
+### graph_makeGraph  
 
 ```c
 void
-makeGraph(graph_t *graph, u32 w, u32 h);
+graph_makeGraph(graph_t *graph, u32 w, u32 h);
 ```
 
 This function is use to populate the graph_t structure with data and to create a window. It takes 3 arguments
@@ -15,36 +15,47 @@ This function is use to populate the graph_t structure with data and to create a
 * The width of your window (uint32_t)
 * The height of your window (uint32_t)
 
-### drawGraphic
+### graph_drawGraphic
 
 ```c
 void
-drawGraphic(graph_t *graph);
+graph_drawGraphic(graph_t *graph);
 ```
 
 This function is use to draw everything to the screen. It takes in 1 argument
 
 * A pointer to a graph_t struct (graph_t*)
 
-### clearScreen
+### graph_clearScreen
 
 ```c
 void
-clearScreen(graph_t *graph);
+graph_clearScreen(graph_t *graph);
 ```
 
 This function is use to clear the screen. It takes in 1 argument
  
 * A pointer to a graph_t struct (graph_t*)
 
-
-## Actor
-
-### makeActor
+### graph_setColor
 
 ```c
 void
-makeActor(actor_t *actor, graph_t *graph, char charac);
+graph_setColor(graph_t *graph, const char* COLOR); 
+```
+
+This function is use to change the color of the window. It takes 2 arguments
+
+* A pointer to a graph_t struct (graph_t*)
+* The color in ASCII color escape sequences (const char*)
+
+## Actor
+
+### actor_makeActor
+
+```c
+void
+actor_makeActor(actor_t *actor, graph_t *graph, char charac);
 ```
 
 This function is use to populate the actor_t structure with data and to create a window. It takes 3 arguments.
@@ -53,11 +64,11 @@ This function is use to populate the actor_t structure with data and to create a
 * A pointer to a graph_t struct (graph_t*)
 * What do you want your actor to look like (char)
 
-### setPos
+### actor_setPos
 
 ```c
 void
-setPos(actor_t *actor, i32 x, i32 y);
+actor_setPos(actor_t *actor, i32 x, i32 y);
 ```
 
 This function is used to set the position of an actor. It takes in 3 arguments
@@ -66,22 +77,22 @@ This function is used to set the position of an actor. It takes in 3 arguments
 * The X position is where you want the actor to be. (int32_t)
 * The Y position is where you want the actor to be. (int32_t)
 
-### drawActor
+### actor_drawActor
 
 ```c
 void
-drawActor(actor_t *actor);
+actor_drawActor(actor_t *actor);
 ```
 
 This function is use to present the actor to the graphic structure, not draw it. To draw it, you will need to use the drawGraphic function. The drawActor function takes in 1 argument
 
 * A pointer to an actor_t struct (actor_t*)
 
-### checkCollide
+### actor_checkCollide
 
 ```c
 bool
-checkCollide(actor_t *actor1, actor_t *actor2);
+actor_checkCollide(actor_t *actor1, actor_t *actor2);
 ```
 
 This function is use to check whether an actor has collided with any other actor. It takes 2 arguments
@@ -89,66 +100,89 @@ This function is use to check whether an actor has collided with any other actor
 * The first actor that you want to check collision
 * The second actor that you want to check collision
 
+### actor_keepActorInWin
+
+```c
+void
+actor_keepActorInWin(actor_t *actor);
+```
+
+This function is use to stop an actor from going outside the window. It takes 1 argument
+
+* A pointer to an actor_t struct (actor_t*)
+
 ## Key
 
-### checkKeyDown
+### key_checkKeyDown
 
 ```c
 bool 
-checkKeyDown(key_t *key);
+key_checkKeyDown(key_t *key);
 ```
 
 This function use to checks when a keydown event occurs on a certain key. It takes 1 argument
 
 * A pointer to the key_t structure of the key you want to check (key_t*)
 
-### checkKeyPress
+### key_checkKeyPress
 
 ```c
 bool
-checkKeyPress(key_t *key);
+key_checkKeyPress(key_t *key);
 ```
 
 This function use to checks when a keypress event occurs on a certain key. It takes 1 argument
 
 * A pointer to the key_t structure of the key you want to check (key_t*)
 
+### key_makeKey
+
+```c
+void
+key_makeKey(key_t *key, u32 checK_key);
+```
+
+This function is use to populate the key_t structure with data. It takes in 2 arguments
+
+* A pointer to the key_t structure (key_t*)
+* What key do you want that struct to relate to (uint32_t)
+
 ## Mouse
 
-### getMouseX
+### mouse_getMouseX
 
 ```c
 u32
-getMouseX();
+mouse_getMouseX();
 ```
 
 This function use to get the position of the X mouse. It return the X mouse position.
 
-### getMouseY
+### mouse_getMouseY
 
 ```c
 u32
-getMouseY();
+mouse_getMouseY();
 ```
 
 This function use to get the position of the Y mouse. It return the Y mouse position.
 
-### checkMouseDown
+### mouse_checkMouseDown
 
 ```c
 bool
-checkMouseDown(mouse_t *mouse);
+mouse_checkMouseDown(mouse_t *mouse);
 ```
 
 This function use to checks when a mousedown event occurs on the left or the right key. It takes 1 argument
 
 * A pointer to the mouse_t structure of the key you want to check (mouse_t*)
 
-### checkMousePress
+### mouse_checkMousePress
 
 ```c
 bool
-checkMousePress(mouse_t *mouse);
+mouse_checkMousePress(mouse_t *mouse);
 ```
 
 This function use to checks when a mousepress event occurs on the left or the right key. It takes 1 argument
@@ -157,11 +191,11 @@ This function use to checks when a mousepress event occurs on the left or the ri
 
 ## Sound
 
-### makeSound
+### sound_makeSound
 
 ```c
 void
-makeSound(sound_t *sound, LPCSTR path);
+sound_makeSound(sound_t *sound, LPCSTR path);
 ```
 
 This function is use to populate the mouse_t structure with data. It takes 2 arguments.
@@ -169,11 +203,11 @@ This function is use to populate the mouse_t structure with data. It takes 2 arg
 * A pointer to the sound_t structure you want to populate (sound_t*)
 * The path to your sound file (LPCSTR)
 
-### playSound
+### sound_playSound
 
 ```c
 void
-playSound(sound_t *sound); 
+sound_playSound(sound_t *sound); 
 ```
 
 This function is use to play a sound. It takes in 1 argument
@@ -182,11 +216,11 @@ This function is use to play a sound. It takes in 1 argument
 
 ## Text
 
-### makeText
+### text_makeText
 
 ```c
 void
-makeText(
+text_makeText(
 	text_t *text,
 	const char TEXT[TEXT_SIZE],
 	text_prob_t prob,
@@ -201,11 +235,11 @@ This function is use to populate the text structure with data. It takes 4 argume
 * The text property currently has two properties: UNDER_LINE and NONE (text_prob_t).
 * A pointer to a graph_t struct (graph_t*)
 
-### changeText
+### text_changeText
 
 ```c
 void
-changeText(text_t *text, const char* NEW_TEXT);
+text_changeText(text_t *text, const char* NEW_TEXT);
 ```
 
 This function is use to change the text in a text_t struct. It takes in 2 arguments
@@ -213,11 +247,11 @@ This function is use to change the text in a text_t struct. It takes in 2 argume
 * A pointer to a text_t struct (text_t*)
 * The maximum length for text is 64 (const char*)
 
-### changeSpaceX
+### text_changeSpaceX
 
 ```c
 void
-changeSpacingX(text_t *text, u8 new_space);
+text_changeSpacingX(text_t *text, u8 new_space);
 ```
 
 This function is use to change the spacing of text on the X axis. It takes in 2 arguments
@@ -225,11 +259,11 @@ This function is use to change the spacing of text on the X axis. It takes in 2 
 * A pointer to a text_t struct (text_t*)
 * The new spacing you want to change to (uint8_t)
 
-### changeSpaceY
+### text_changeSpaceY
 
 ```c
 void
-changeSpacingY(text_t *text, u8 new_space);
+text_changeSpacingY(text_t *text, u8 new_space);
 ```
 
 This function is use to change the spacing of text on the Y axis. It takes in 2 arguments
@@ -237,11 +271,11 @@ This function is use to change the spacing of text on the Y axis. It takes in 2 
 * A pointer to a text_t struct (text_t*)
 * The new spacing you want to change to (uint8_t)
 
-### setWrap
+### text_setWrap
 
 ```c
 void
-setWrap(text_t *text, bool value);
+text_setWrap(text_t *text, bool value);
 ```
 
 This function changes whether you want the text to wrap or not. It takes two arguments.
@@ -249,11 +283,11 @@ This function changes whether you want the text to wrap or not. It takes two arg
 * A pointer to a text_t struct (text_t*)
 * Whether you want the text to wrap (bool)
 
-### drawText
+### text_drawText
 
 ```c
 void
-drawText(text_t *text, u32 x, u32 y);
+text_drawText(text_t *text, u32 x, u32 y);
 ```
 
 This function is use to draw text to the screen. It takes 4 arguments
